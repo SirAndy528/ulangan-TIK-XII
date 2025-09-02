@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Fungsi Excel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .question-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+        .option-button {
+            transition: all 0.2s ease;
+        }
+        .option-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .selected {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #10b981, #059669);
+            animation: slideIn 0.5s ease-out;
+        }
+        .perfect-score {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .celebration {
+            animation: bounce 0.6s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">?? Kuis Fungsi Excel</h1>
+            <p class="text-gray-600 text-lg">Uji pengetahuan Anda tentang fungsi-fungsi dasar Excel</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quizContainer" class="space-y-6">
+            <!-- Question 1 -->
+            <div class="question-card bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">1. Fungsi =SUM(A1:A5) digunakan untuk…</h3>
+                <div class="space-y-3">
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(1, 'A', this)">
+                        <span class="font-medium">A.</span> Menghitung rata-rata nilai A1 sampai A5
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(1, 'B', this)">
+                        <span class="font-medium">B.</span> Menjumlahkan seluruh nilai A1 sampai A5
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(1, 'C', this)">
+                        <span class="font-medium">C.</span> Menampilkan nilai terkecil A1 sampai A5
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(1, 'D', this)">
+                        <span class="font-medium">D.</span> Menghitung jumlah sel kosong
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(1, 'E', this)">
+                        <span class="font-medium">E.</span> Menghitung sel teks
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">2. Jika A1=10, A2=20, A3=30, maka =AVERAGE(A1:A3) adalah…</h3>
+                <div class="space-y-3">
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(2, 'A', this)">
+                        <span class="font-medium">A.</span> 15
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(2, 'B', this)">
+                        <span class="font-medium">B.</span> 20
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(2, 'C', this)">
+                        <span class="font-medium">C.</span> 25
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(2, 'D', this)">
+                        <span class="font-medium">D.</span> 30
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(2, 'E', this)">
+                        <span class="font-medium">E.</span> 60
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">3. Fungsi =MAX(A1:A10) digunakan untuk…</h3>
+                <div class="space-y-3">
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(3, 'A', this)">
+                        <span class="font-medium">A.</span> Menampilkan nilai terkecil
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(3, 'B', this)">
+                        <span class="font-medium">B.</span> Menghitung rata-rata
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(3, 'C', this)">
+                        <span class="font-medium">C.</span> Menghitung sel berisi teks
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(3, 'D', this)">
+                        <span class="font-medium">D.</span> Menampilkan nilai terbesar
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(3, 'E', this)">
+                        <span class="font-medium">E.</span> Menjumlahkan nilai
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">4. Rumus =MIN(5,10,20) menghasilkan…</h3>
+                <div class="space-y-3">
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(4, 'A', this)">
+                        <span class="font-medium">A.</span> 5
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(4, 'B', this)">
+                        <span class="font-medium">B.</span> 10
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(4, 'C', this)">
+                        <span class="font-medium">C.</span> 15
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(4, 'D', this)">
+                        <span class="font-medium">D.</span> 20
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(4, 'E', this)">
+                        <span class="font-medium">E.</span> 25
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">5. Fungsi =COUNT(A1:A4) akan menghitung…</h3>
+                <div class="space-y-3">
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(5, 'A', this)">
+                        <span class="font-medium">A.</span> Semua sel
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(5, 'B', this)">
+                        <span class="font-medium">B.</span> Sel kosong
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(5, 'C', this)">
+                        <span class="font-medium">C.</span> Sel yang berisi angka
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(5, 'D', this)">
+                        <span class="font-medium">D.</span> Sel yang berisi teks
+                    </button>
+                    <button class="option-button w-full text-left p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 focus:outline-none" onclick="selectOption(5, 'E', this)">
+                        <span class="font-medium">E.</span> Nilai terbesar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-8">
+            <button id="submitBtn" class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-4 px-8 rounded-xl shadow-lg transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed" onclick="submitQuiz()" disabled>
+                ?? Selesai Kuis
+            </button>
+            <p class="text-gray-500 mt-2 text-sm">Jawab semua soal untuk mengaktifkan tombol</p>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="hidden mt-8">
+            <div class="result-card text-white rounded-xl shadow-xl p-8 text-center">
+                <div class="celebration">
+                    <h2 class="text-3xl font-bold mb-4">?? Hasil Kuis Anda</h2>
+                    <div class="text-6xl font-bold mb-4" id="scoreDisplay">0/5</div>
+                    <p class="text-xl mb-6" id="scoreMessage">Terus belajar!</p>
+                </div>
+                
+                <!-- Perfect Score Link -->
+                <div id="perfectScoreSection" class="hidden">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mt-6">
+                        <h3 class="text-xl font-semibold mb-3">?? Selamat! Nilai Sempurna!</h3>
+                        <p class="mb-4">Anda telah menguasai fungsi-fungsi Excel dengan baik!</p>
+                        <div class="bg-white rounded-lg p-4">
+                            <p class="text-gray-800 font-medium mb-3">Silakan lanjutkan ke tahap berikutnya:</p>
+                            <a href="https://forms.gle/K49fa2kg3cPth1PSA" class="inline-block bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200" target="_blank">
+                                ?? Lanjut ke Formulir Berikutnya
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Try Again Button -->
+                <button class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-3 px-6 rounded-lg mt-6 transition-all duration-200" onclick="resetQuiz()">
+                    ?? Coba Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data and state
+        const correctAnswers = {
+            1: 'B',
+            2: 'B', 
+            3: 'D',
+            4: 'A',
+            5: 'C'
+        };
+        
+        let userAnswers = {};
+        let answeredQuestions = 0;
+
+        function selectOption(questionNum, option, button) {
+            // Remove previous selection for this question
+            const questionCard = button.closest('.question-card');
+            const allButtons = questionCard.querySelectorAll('.option-button');
+            allButtons.forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add selection to clicked button
+            button.classList.add('selected');
+
+            // Store answer
+            const wasAnswered = userAnswers.hasOwnProperty(questionNum);
+            userAnswers[questionNum] = option;
+            
+            if (!wasAnswered) {
+                answeredQuestions++;
+            }
+
+            // Enable submit button if all questions answered
+            const submitBtn = document.getElementById('submitBtn');
+            if (answeredQuestions === 5) {
+                submitBtn.disabled = false;
+                submitBtn.querySelector('p') && submitBtn.querySelector('p').remove();
+            }
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            
+            // Calculate score
+            for (let i = 1; i <= 5; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    score++;
+                }
+            }
+
+            // Display results
+            displayResults(score);
+        }
+
+        function displayResults(score) {
+            const resultSection = document.getElementById('resultSection');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreMessage = document.getElementById('scoreMessage');
+            const perfectScoreSection = document.getElementById('perfectScoreSection');
+            const resultCard = resultSection.querySelector('.result-card');
+
+            // Show result section
+            resultSection.classList.remove('hidden');
+            
+            // Update score display
+            scoreDisplay.textContent = `${score}/5`;
+            
+            // Update message and styling based on score
+            if (score === 5) {
+                scoreMessage.textContent = "Luar biasa! Nilai sempurna! ??";
+                resultCard.classList.add('perfect-score');
+                perfectScoreSection.classList.remove('hidden');
+            } else if (score >= 4) {
+                scoreMessage.textContent = "Sangat baik! Hampir sempurna! ??";
+            } else if (score >= 3) {
+                scoreMessage.textContent = "Bagus! Terus tingkatkan! ??";
+            } else {
+                scoreMessage.textContent = "Terus belajar, Anda pasti bisa! ??";
+            }
+
+            // Scroll to results
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+
+        function resetQuiz() {
+            // Reset all data
+            userAnswers = {};
+            answeredQuestions = 0;
+            
+            // Reset UI
+            document.querySelectorAll('.option-button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('resultSection').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978b8f0f416a89bf',t:'MTc1NjgwMDkxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
